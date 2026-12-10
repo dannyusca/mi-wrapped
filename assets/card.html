@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mi Wrapped $year</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0A101D; }
+  body {
+    font-family: 'Avenir Next', Avenir, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    color: #FAF8F5;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .card {
+    position: relative; width: 1080px; height: 1920px; padding: 90px 84px 76px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    background:
+      radial-gradient(760px 620px at 88% 10%, rgba(214,175,54,.17), transparent 68%),
+      radial-gradient(1000px 900px at 0% 100%, rgba(52,86,140,.42), transparent 68%),
+      #0A101D;
+  }
+  .card::after {
+    content: ''; position: absolute; inset: 36px; pointer-events: none;
+    border: 1.5px solid rgba(214,175,54,.32); border-radius: 30px;
+  }
+  .serif { font-family: Didot, 'Bodoni 72', 'Playfair Display', Georgia, serif; font-weight: 400; }
+  .label { font-size: 22px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: #D6AF36; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; }
+  .soft { color: #9DB4D6; }
+
+  .row.top { align-items: center; }
+  .serie { background: linear-gradient(135deg, #FFE9A8, #D6AF36); color: #0A101D; border-radius: 100px;
+    padding: 11px 28px 10px; font-size: 26px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .name { margin-top: 14px; font-size: 40px; font-weight: 500; }
+  .period { margin-top: 2px; font-size: 24px; color: #7F93B5; }
+
+  .big {
+    font-size: 264px; line-height: .96; letter-spacing: -.02em;
+    background: linear-gradient(180deg, #FFF6DA 8%, #D6AF36 92%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-sub { font-size: 46px; font-weight: 500; margin-top: 2px; }
+  .hero-note { font-size: 28px; color: #9DB4D6; margin-top: 6px; }
+
+  .section .label { display: block; margin-bottom: 18px; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid rgba(157,180,214,.22); border-bottom: 1px solid rgba(157,180,214,.22); }
+  .stat { padding: 24px 0 22px; text-align: center; }
+  .stat + .stat { border-left: 1px solid rgba(157,180,214,.22); }
+  .stat strong { display: block; font-size: 92px; line-height: 1; }
+  .stat span { display: block; margin-top: 8px; font-size: 25px; color: #9DB4D6; }
+
+  .bars { display: flex; align-items: flex-end; gap: 9px; height: 118px; }
+  .bars i { flex: 1; border-radius: 6px 6px 2px 2px; background: rgba(157,180,214,.3); }
+  .bars i.peak { background: linear-gradient(180deg, #FFE9A8, #D6AF36); box-shadow: 0 0 28px rgba(214,175,54,.55); }
+  .axis { display: flex; justify-content: space-between; margin-top: 10px; font-size: 19px; color: #7F93B5; }
+  .peak-note { font-size: 28px; color: #FAF8F5; }
+
+  .langbar { display: flex; height: 22px; border-radius: 11px; overflow: hidden; gap: 3px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 30px; margin-top: 16px; }
+  .legend b { display: flex; align-items: center; gap: 11px; font-size: 26px; font-weight: 500; }
+  .legend em { width: 15px; height: 15px; border-radius: 50%; }
+  .legend small { font-size: 24px; color: #7F93B5; }
+
+  .profile {
+    border: 1.5px solid rgba(214,175,54,.6); border-radius: 24px; padding: 28px 42px 30px;
+    background: linear-gradient(135deg, rgba(214,175,54,.14), rgba(214,175,54,.02));
+  }
+  .profile h2 { font-size: 78px; line-height: 1.12; margin: 8px 0 10px; font-style: italic; white-space: nowrap; }
+  .profile p { font-size: 29px; line-height: 1.45; }
+  .profile p + p { color: #9DB4D6; }
+
+  footer { display: flex; justify-content: space-between; align-items: center; font-size: 24px; color: #9DB4D6; }
+  .badge { border: 1px solid rgba(157,180,214,.4); border-radius: 100px; padding: 7px 20px; font-size: 21px; }
+</style>
+</head>
+<body>
+<main class="card">
+  <header>
+    <div class="row top"><span class="label">Mi $year en código</span><span class="serie">$serie</span></div>
+    <div class="name">$name</div>
+    <div class="period">$period</div>
+  </header>
+
+  <section>
+    <div class="big serif">$commits</div>
+    <div class="hero-sub">commits este año</div>
+    <div class="hero-note">$lines líneas de código agregadas · $merges merges</div>
+  </section>
+
+  <section class="section">
+    <span class="label">Día a día</span>
+    $heatmap
+  </section>
+
+  <section class="stats">
+    <div class="stat"><strong class="serif">$active_days</strong><span>$days_label</span></div>
+    <div class="stat"><strong class="serif">$streak</strong><span>$streak_label</span></div>
+    <div class="stat"><strong class="serif">$repos</strong><span>$repos_label</span></div>
+  </section>
+
+  <section class="section">
+    <div class="row"><span class="label">Tu reloj</span><span class="peak-note">Hora pico: $peak_hour</span></div>
+    <div class="bars">$hour_bars</div>
+    <div class="axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div>
+  </section>
+
+  <section class="section">
+    <span class="label">Tus lenguajes</span>
+    <div class="langbar">$lang_bar</div>
+    <div class="legend">$lang_legend</div>
+  </section>
+
+  <section class="profile">
+    <span class="label">Tu perfil</span>
+    <h2 class="serif">$profile</h2>
+    <p>$reason</p>
+    <p>$extra</p>
+  </section>
+
+  <footer><span>$footer</span>$badge</footer>
+</main>
+</body>
+</html>
